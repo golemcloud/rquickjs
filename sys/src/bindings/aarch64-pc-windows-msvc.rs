@@ -1691,6 +1691,21 @@ unsafe extern "C" {
         opaque: *mut ::core::ffi::c_void,
     );
 }
+pub type JSPromiseReactionHook = ::core::option::Option<
+    unsafe extern "C" fn(
+        rt: *mut JSRuntime,
+        tag: u64,
+        retained: bool,
+        opaque: *mut ::core::ffi::c_void,
+    ),
+>;
+unsafe extern "C" {
+    pub fn JS_SetPromiseReactionHook(
+        rt: *mut JSRuntime,
+        hook: JSPromiseReactionHook,
+        opaque: *mut ::core::ffi::c_void,
+    );
+}
 unsafe extern "C" {
     pub fn JS_ExecuteJob(
         rt: *mut JSRuntime,
